@@ -1,7 +1,7 @@
 const std = @import("std");
 const rl = @import("raylib");
 const c = @import("../common.zig");
-const rp = c.rosepine;
+const rp = c.colors;
 
 const GRAVITY = rl.Vector2{
     .x = 0,
@@ -162,11 +162,11 @@ pub fn run(rand: std.Random) anyerror!void {
         }
 
         if (rl.isMouseButtonPressed(rl.MouseButton.left)) {
-            try balls.append(allocator, Ball.init(rl.getMousePosition(), rp.text));
+            try balls.append(allocator, Ball.init(rl.getMousePosition(), rp.white));
         }
 
         if (rl.isMouseButtonDown(rl.MouseButton.right)) {
-            try balls.append(allocator, Ball.init(rl.getMousePosition(), rp.text));
+            try balls.append(allocator, Ball.init(rl.getMousePosition(), rp.white));
         }
 
         removeOffscreen(&balls);

@@ -2,7 +2,7 @@ const std = @import("std");
 const rl = @import("raylib");
 const rg = @import("raygui");
 const c = @import("../common.zig");
-const rp = c.rosepine;
+const rp = c.colors;
 
 const SCALE: u32 = 10;
 const CANVAS_W: u32 = c.SCREEN_W / SCALE;
@@ -100,9 +100,9 @@ pub fn run() anyerror!void {
         // pixel color update
         for (cells, 0..) |cell, i| {
             pixels[i] = blk: {
-                if (cell == .Wire) break :blk rp.muted;
-                if (cell == .Head) break :blk rp.text;
-                if (cell == .Tail) break :blk rp.iris;
+                if (cell == .Wire) break :blk rp.subtle;
+                if (cell == .Head) break :blk rp.white;
+                if (cell == .Tail) break :blk rp.purple;
                 break :blk rp.base;
             };
         }

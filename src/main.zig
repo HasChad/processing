@@ -98,7 +98,7 @@ pub fn main(init: std.process.Init) anyerror!void {
 fn mainMenu(current_project: *Project) void {
     rl.beginDrawing();
     defer rl.endDrawing();
-    rl.clearBackground(c.rosepine.base);
+    rl.clearBackground(c.colors.base);
 
     const title = "Zig Processing";
     const font_size = 60;
@@ -141,6 +141,6 @@ fn mainMenu(current_project: *Project) void {
     if (rg.button(.init(c.SCREEN_W / 2 - 60, 460, 120, 30), "Reaction Diffusion"))
         current_project.* = .ReactionDiffusion;
 
-    if (c.colorButton(.init(c.SCREEN_W / 2 - 60, c.SCREEN_H - 40, 120, 30), "Quit", c.rosepine.love))
+    if (c.colorButton(.init(c.SCREEN_W / 2 - 60, c.SCREEN_H - 40, 120, 30), "Quit", c.colors.red))
         current_project.* = .Quit;
 }

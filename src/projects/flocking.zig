@@ -1,7 +1,7 @@
 const std = @import("std");
 const rl = @import("raylib");
 const c = @import("../common.zig");
-const rp = c.rosepine;
+const rp = c.colors;
 
 const FLOCK_SIZE = 100;
 const WALL_SIZE = 10;
@@ -23,7 +23,7 @@ const Wall = struct {
     }
 
     pub fn draw(self: Wall) void {
-        rl.drawCircleV(self.pos, 5.0, rp.gold);
+        rl.drawCircleV(self.pos, 5.0, rp.red);
     }
 };
 

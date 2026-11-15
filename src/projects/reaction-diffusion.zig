@@ -1,10 +1,10 @@
 const std = @import("std");
 const rl = @import("raylib");
 const c = @import("../common.zig");
-const rp = c.rosepine;
+const rp = c.colors;
 
 pub fn run(rand: std.Random) anyerror!void {
-    _ = rand; // autofix
+    _ = rand;
     while (!rl.windowShouldClose() and !rl.isKeyPressed(.q)) {
         // Draw
         rl.beginDrawing();

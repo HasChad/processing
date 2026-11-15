@@ -2,7 +2,7 @@ const std = @import("std");
 const rl = @import("raylib");
 const rg = @import("raygui");
 const c = @import("../common.zig");
-const rp = c.rosepine;
+const rp = c.colors;
 
 const SCALE: u32 = 10;
 const CANVAS_W: u32 = c.SCREEN_W / SCALE;
@@ -74,8 +74,8 @@ pub fn run(rand: std.Random) anyerror!void {
         for (cells, 0..) |cell, i| {
             pixels[i] = blk: {
                 if (cell == .Sand) break :blk rp.gold;
-                if (cell == .Water) break :blk rp.iris;
-                if (cell == .Stone) break :blk rp.muted;
+                if (cell == .Water) break :blk rp.blue;
+                if (cell == .Stone) break :blk rp.subtle;
                 break :blk rp.base;
             };
         }

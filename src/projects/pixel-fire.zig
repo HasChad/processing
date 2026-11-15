@@ -1,7 +1,7 @@
 const std = @import("std");
 const rl = @import("raylib");
 const c = @import("../common.zig");
-const rp = c.rosepine;
+const rp = c.colors;
 
 const SCALE: u32 = 5;
 const CANVAS_W: u32 = c.SCREEN_W / SCALE;

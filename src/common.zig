@@ -5,22 +5,16 @@ const rg = @import("raygui");
 pub const SCREEN_W = 800;
 pub const SCREEN_H = 600;
 
-pub const rosepine = struct {
-    pub const base = rl.Color.init(25, 23, 36, 255);
-    pub const surface = rl.Color.init(31, 29, 46, 255);
-    pub const overlay = rl.Color.init(38, 35, 58, 255);
-    pub const muted = rl.Color.init(110, 106, 134, 255);
-    pub const subtle = rl.Color.init(144, 140, 170, 255);
-    pub const text = rl.Color.init(224, 222, 244, 255);
-    pub const love = rl.Color.init(235, 111, 146, 255);
+pub const colors = struct {
+    pub const base = rl.Color.init(25, 25, 25, 255);
+    pub const highlight_med = rl.Color.init(53, 55, 59, 255);
+    pub const subtle = rl.Color.init(104, 127, 133, 255);
+    pub const overlay = rl.Color.init(50, 50, 50, 255);
+    pub const white = rl.Color.init(222, 222, 222, 255);
+    pub const red = rl.Color.init(235, 111, 146, 255);
     pub const gold = rl.Color.init(246, 193, 119, 255);
-    pub const rose = rl.Color.init(235, 188, 186, 255);
-    pub const pine = rl.Color.init(49, 116, 143, 255);
-    pub const foam = rl.Color.init(156, 207, 216, 255);
-    pub const iris = rl.Color.init(196, 167, 231, 255);
-    pub const highlight_low = rl.Color.init(33, 32, 46, 255);
-    pub const highlight_med = rl.Color.init(64, 61, 82, 255);
-    pub const highlight_high = rl.Color.init(82, 79, 103, 255);
+    pub const blue = rl.Color.init(100, 154, 206, 255);
+    pub const purple = rl.Color.init(196, 167, 231, 255);
 };
 
 pub fn getRainbow(dt: f32) rl.Color {
@@ -37,7 +31,7 @@ pub fn getRainbow(dt: f32) rl.Color {
 }
 
 pub fn drawFPS() void {
-    rl.drawText(rl.textFormat("%i FPS", .{rl.getFPS()}), 5, 5, 20, rosepine.iris);
+    rl.drawText(rl.textFormat("%i FPS", .{rl.getFPS()}), 5, 5, 20, colors.purple);
 }
 
 pub fn colorButton(bounds: rl.Rectangle, text: [:0]const u8, color: rl.Color) bool {
@@ -49,9 +43,9 @@ pub fn colorButton(bounds: rl.Rectangle, text: [:0]const u8, color: rl.Color) bo
 
     const border = color.brightness(-0.3);
     const values = [_]rl.Color{
-        border, color,                  rosepine.base,
-        border, color.brightness(0.2),  rosepine.base,
-        border, color.brightness(-0.2), rosepine.base,
+        border, color,                  colors.base,
+        border, color.brightness(0.2),  colors.base,
+        border, color.brightness(-0.2), colors.base,
     };
 
     var old: [props.len]i32 = undefined;

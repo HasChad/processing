@@ -1,7 +1,7 @@
 const std = @import("std");
 const rl = @import("raylib");
 const c = @import("../common.zig");
-const rp = c.rosepine;
+const rp = c.colors;
 
 const RAIN_COUNT = 200;
 
