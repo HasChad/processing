@@ -23,7 +23,7 @@ const Wall = struct {
     }
 
     pub fn draw(self: Wall) void {
-        rl.drawCircleV(self.pos, 5.0, rp.red);
+        rl.drawCircleV(self.pos, 5.0, rp.blue);
     }
 };
 
@@ -222,7 +222,7 @@ const Boid = struct {
         p2 = p2.rotate(rot).add(self.pos);
         p3 = p3.rotate(rot).add(self.pos);
 
-        rl.drawTriangle(p1, p2, p3, rp.subtle);
+        rl.drawTriangle(p1, p2, p3, rp.white);
 
         if (self.id == 0) {
             rl.drawLineV(self.pos, self.pos.add(self.vel.scale(50)), rp
