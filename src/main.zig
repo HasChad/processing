@@ -2,6 +2,7 @@ const std = @import("std");
 const rl = @import("raylib");
 const rg = @import("raygui");
 const c = @import("common.zig");
+const colors = c.colors;
 
 const rain_sketch = @import("projects/rain.zig");
 const fractal_tree_sketch = @import("projects/fractal-tree.zig");
@@ -38,6 +39,8 @@ pub fn main(init: std.process.Init) anyerror!void {
     defer rl.closeWindow();
     rl.setExitKey(.null);
     rl.setTargetFPS(60);
+
+    c.applyTheme();
 
     var current_project = Project.MainMenu;
 

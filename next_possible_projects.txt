@@ -1,4 +1,3 @@
-- Raycasting (Wolfenstein style)
 - Mandelbrot/Julia zoomer
 - Metaballs
 - Cloth simulation
