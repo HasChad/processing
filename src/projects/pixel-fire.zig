@@ -1,5 +1,6 @@
 const std = @import("std");
 const rl = @import("raylib");
+const rg = @import("raygui");
 const c = @import("../common.zig");
 
 const SCALE: u32 = 5;
@@ -21,13 +22,6 @@ pub fn run(rand: std.Random) anyerror!void {
     defer rl.unloadTexture(tex);
 
     while (!rl.windowShouldClose() and !rl.isKeyPressed(.q)) {
-        if (rl.isKeyPressed(rl.KeyboardKey.space)) {
-            switch (enable_fire) {
-                true => enable_fire = false,
-                false => enable_fire = true,
-            }
-        }
-        // simulation
         tick_acc += rl.getFrameTime();
 
         if (tick_acc > tick_duration) {
@@ -51,6 +45,8 @@ pub fn run(rand: std.Random) anyerror!void {
 
         rl.updateTexture(tex, &pixels);
         rl.drawTextureEx(tex, rl.Vector2.init(0, 0), 0, SCALE, .white);
+
+        renderUI(&enable_fire);
 
         c.drawFPS();
     }
@@ -84,4 +80,18 @@ fn heatColor(cell: u8) rl.Color {
         @intFromFloat(b * 255),
         255,
     );
+}
+
+fn renderUI(enable_fire: *bool) void {
+    const text = if (enable_fire.*) "#132#" else "#131#";
+    if (rg.button(.init(10, c.SCREEN_H - 40, 30, 30), text)) {
+        switch (enable_fire.*) {
+            true => {
+                enable_fire.* = false;
+            },
+            false => {
+                enable_fire.* = true;
+            },
+        }
+    }
 }

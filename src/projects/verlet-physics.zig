@@ -1,7 +1,8 @@
 const std = @import("std");
 const rl = @import("raylib");
+const rg = @import("raygui");
 const c = @import("../common.zig");
-const rp = c.colors;
+const zpc = c.colors;
 
 const GRAVITY = rl.Vector2{
     .x = 0,
@@ -89,10 +90,6 @@ pub fn run(rand: std.Random) anyerror!void {
     const radius = 300.0;
 
     while (!rl.windowShouldClose() and !rl.isKeyPressed(.q)) {
-        if (rl.isKeyPressed(rl.KeyboardKey.space)) {
-            enableShooter = !enableShooter;
-        }
-
         const shooter_time: f32 = @floatCast(rl.getTime());
         if (enableShooter) {
             const max_angle = std.math.pi / 4.0; // 45 swing each side
@@ -112,27 +109,21 @@ pub fn run(rand: std.Random) anyerror!void {
             ));
         }
 
-        if (rl.isMouseButtonPressed(rl.MouseButton.left)) {
-            try balls.append(allocator, Ball.init(rl.getMousePosition(), rp.white));
-        }
-
-        if (rl.isMouseButtonDown(rl.MouseButton.right)) {
-            try balls.append(allocator, Ball.init(rl.getMousePosition(), rp.white));
-        }
-
         update(balls.items, rl.getFrameTime());
 
         // Draw
         rl.beginDrawing();
         defer rl.endDrawing();
 
-        rl.clearBackground(rp.base);
+        rl.clearBackground(zpc.base);
 
         rl.drawCircleV(position, radius, .black);
 
         for (balls.items) |*single| {
             single.*.draw();
         }
+
+        renderUI(&enableShooter);
 
         c.drawFPS();
         rl.drawText(rl.textFormat("BALLS: %i", .{balls.items.len}), 5, 25, 20, .white);
@@ -194,6 +185,20 @@ fn solveCollisions(balls: []Ball) void {
                 obj_1.current_pos = obj_1.current_pos.add(n.scale(0.5 * delta));
                 obj_2.current_pos = obj_2.current_pos.subtract(n.scale(0.5 * delta));
             }
+        }
+    }
+}
+
+fn renderUI(enableShooter: *bool) void {
+    const text = if (enableShooter.*) "#132#" else "#131#";
+    if (rg.button(.init(10, c.SCREEN_H - 40, 30, 30), text)) {
+        switch (enableShooter.*) {
+            true => {
+                enableShooter.* = false;
+            },
+            false => {
+                enableShooter.* = true;
+            },
         }
     }
 }
