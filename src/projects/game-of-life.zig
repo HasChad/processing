@@ -2,7 +2,7 @@ const std = @import("std");
 const rl = @import("raylib");
 const rg = @import("raygui");
 const c = @import("../common.zig");
-const rp = c.colors;
+const zpc = c.colors;
 
 const SCALE: u32 = 10;
 const CANVAS_W: u32 = c.SCREEN_W / SCALE;
@@ -22,7 +22,7 @@ pub fn run() anyerror!void {
 
     var cells: [CANVAS_W * CANVAS_H]u8 = @splat(0);
     var buffer: [CANVAS_W * CANVAS_H]u8 = @splat(0);
-    var pixels: [CANVAS_W * CANVAS_H]rl.Color = @splat(rp.base);
+    var pixels: [CANVAS_W * CANVAS_H]rl.Color = @splat(zpc.base);
 
     const tex = try rl.loadTextureFromImage(rl.genImageColor(CANVAS_W, CANVAS_H, .black));
     defer rl.unloadTexture(tex);
@@ -65,7 +65,7 @@ pub fn run() anyerror!void {
 
         // pixel color update
         for (cells, 0..) |cell, i| {
-            pixels[i] = if (cell != 0) rp.white else rp.base;
+            pixels[i] = if (cell != 0) zpc.white else zpc.base;
         }
 
         // Draw
@@ -88,12 +88,12 @@ pub fn run() anyerror!void {
 fn drawGrid() void {
     for (0..CANVAS_W) |i| {
         const index: i32 = @intCast(i);
-        rl.drawLine(index * SCALE, 0, index * SCALE, c.SCREEN_H, rp.overlay);
+        rl.drawLine(index * SCALE, 0, index * SCALE, c.SCREEN_H, zpc.gray1);
     }
 
     for (0..CANVAS_H) |i| {
         const index: i32 = @intCast(i);
-        rl.drawLine(0, index * SCALE, c.SCREEN_W, index * SCALE, rp.overlay);
+        rl.drawLine(0, index * SCALE, c.SCREEN_W, index * SCALE, zpc.gray1);
     }
 }
 
@@ -160,7 +160,7 @@ fn cellSimulation(cells: []u8, buffer: []u8) void {
 }
 
 fn renderUI(play_sim: *bool, step: *bool, cells: []u8, draw_grid: *bool, tick_rate: *f32) void {
-    rl.drawRectangleRec(TOOLBAR, rp.highlight_med);
+    rl.drawRectangleRec(TOOLBAR, zpc.gray1);
 
     switch (play_sim.*) {
         true => {

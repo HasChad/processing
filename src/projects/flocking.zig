@@ -1,7 +1,8 @@
 const std = @import("std");
 const rl = @import("raylib");
+const rg = @import("raygui");
 const c = @import("../common.zig");
-const rp = c.colors;
+const zpc = c.colors;
 
 const FLOCK_SIZE = 100;
 const WALL_SIZE = 10;
@@ -9,6 +10,10 @@ const WALL_SIZE = 10;
 const PERCEPTION = 50;
 const MAX_SPEED = 3;
 const MAX_ACCEL = 0.15;
+
+const TOOLBAR_W: f32 = 130;
+const TOOLBAR_H = 50;
+const TOOLBAR = rl.Rectangle.init(0, c.SCREEN_H - TOOLBAR_H, TOOLBAR_W, TOOLBAR_H);
 
 const Wall = struct {
     pos: rl.Vector2,
@@ -23,7 +28,7 @@ const Wall = struct {
     }
 
     pub fn draw(self: Wall) void {
-        rl.drawCircleV(self.pos, 5.0, rp.blue);
+        rl.drawCircleV(self.pos, 5.0, zpc.blue);
     }
 };
 
@@ -222,17 +227,20 @@ const Boid = struct {
         p2 = p2.rotate(rot).add(self.pos);
         p3 = p3.rotate(rot).add(self.pos);
 
-        rl.drawTriangle(p1, p2, p3, rp.white);
+        rl.drawTriangle(p1, p2, p3, zpc.gray3);
 
         if (self.id == 0) {
-            rl.drawLineV(self.pos, self.pos.add(self.vel.scale(50)), rp
-                .subtle);
-            rl.drawCircleLinesV(self.pos, self.perception, rl.Color.white.alpha(0.5));
+            rl.drawLineV(self.pos, self.pos.add(self.vel.scale(50)), zpc.white);
+            rl.drawCircleLinesV(self.pos, self.perception, zpc.white);
         }
     }
 };
 
 pub fn run(rand: std.Random) anyerror!void {
+    var do_alignment = true;
+    var do_seperation = true;
+    var do_cohesion = true;
+
     var flock: [FLOCK_SIZE]Boid = undefined;
 
     for (&flock, 0..) |*single, i| {
@@ -248,12 +256,12 @@ pub fn run(rand: std.Random) anyerror!void {
     while (!rl.windowShouldClose() and !rl.isKeyPressed(.q)) {
         rl.beginDrawing();
         defer rl.endDrawing();
-        rl.clearBackground(rp.base);
+        rl.clearBackground(zpc.base);
 
         for (&flock) |*boid| {
-            boid.*.alignment(&flock);
-            boid.*.seperation(&flock);
-            boid.*.cohesion(&flock);
+            if (do_alignment) boid.*.alignment(&flock);
+            if (do_seperation) boid.*.seperation(&flock);
+            if (do_cohesion) boid.*.cohesion(&flock);
             boid.*.check_wall(&walls);
             boid.*.focus();
             boid.*.move();
@@ -264,6 +272,56 @@ pub fn run(rand: std.Random) anyerror!void {
             wall.*.draw();
         }
 
+        renderUI(
+            &do_alignment,
+            &do_seperation,
+            &do_cohesion,
+        );
+
         c.drawFPS();
+    }
+}
+
+fn renderUI(alignment: *bool, seperation: *bool, cohesion: *bool) void {
+    rl.drawRectangleRec(TOOLBAR, zpc.gray1);
+
+    var text_color: rl.Color = if (alignment.*) .green else .red;
+    rl.drawText(rl.textFormat("Alignment", .{}), 5, 490, 20, text_color);
+    text_color = if (seperation.*) .green else .red;
+    rl.drawText(rl.textFormat("Seperation", .{}), 5, 510, 20, text_color);
+    text_color = if (cohesion.*) .green else .red;
+    rl.drawText(rl.textFormat("Cohesion", .{}), 5, 530, 20, text_color);
+
+    if (rg.button(.init(10, c.SCREEN_H - 40, 30, 30), "A")) {
+        switch (alignment.*) {
+            true => {
+                alignment.* = false;
+            },
+            false => {
+                alignment.* = true;
+            },
+        }
+    }
+
+    if (rg.button(.init(50, c.SCREEN_H - 40, 30, 30), "S")) {
+        switch (seperation.*) {
+            true => {
+                seperation.* = false;
+            },
+            false => {
+                seperation.* = true;
+            },
+        }
+    }
+
+    if (rg.button(.init(90, c.SCREEN_H - 40, 30, 30), "C")) {
+        switch (cohesion.*) {
+            true => {
+                cohesion.* = false;
+            },
+            false => {
+                cohesion.* = true;
+            },
+        }
     }
 }

@@ -1,7 +1,7 @@
 const std = @import("std");
 const rl = @import("raylib");
 const c = @import("../common.zig");
-const rp = c.colors;
+const zpc = c.colors;
 
 const RAIN_COUNT = 200;
 
@@ -19,7 +19,7 @@ const Drop = struct {
     }
 
     pub fn draw(self: Drop) void {
-        var drop_color = rp.subtle;
+        var drop_color = zpc.gray3;
 
         const alpha_f = (self.vy / 1500.0) * 255;
         drop_color.a = @intFromFloat(alpha_f);
@@ -58,7 +58,7 @@ pub fn run(rand: std.Random) anyerror!void {
         rl.beginDrawing();
         defer rl.endDrawing();
 
-        rl.clearBackground(rp.base);
+        rl.clearBackground(zpc.base);
 
         for (&rain) |*drop| {
             drop.*.draw();

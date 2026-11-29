@@ -2,7 +2,7 @@ const std = @import("std");
 const rl = @import("raylib");
 const rg = @import("raygui");
 const c = @import("../common.zig");
-const rp = c.colors;
+const zpc = c.colors;
 
 const SCALE: u32 = 10;
 const CANVAS_W: u32 = c.SCREEN_W / SCALE;
@@ -28,7 +28,7 @@ pub fn run(rand: std.Random) anyerror!void {
     var brush = Material.Sand;
     var cells: [CANVAS_W * CANVAS_H]Material = @splat(Material.None);
     var moved: [CANVAS_W * CANVAS_H]bool = @splat(false);
-    var pixels: [CANVAS_W * CANVAS_H]rl.Color = @splat(rp.base);
+    var pixels: [CANVAS_W * CANVAS_H]rl.Color = @splat(zpc.base);
 
     const tex = try rl.loadTextureFromImage(rl.genImageColor(CANVAS_W, CANVAS_H, .black));
     defer rl.unloadTexture(tex);
@@ -73,10 +73,10 @@ pub fn run(rand: std.Random) anyerror!void {
         // pixel color update
         for (cells, 0..) |cell, i| {
             pixels[i] = blk: {
-                if (cell == .Sand) break :blk rp.gold;
-                if (cell == .Water) break :blk rp.blue;
-                if (cell == .Stone) break :blk rp.subtle;
-                break :blk rp.base;
+                if (cell == .Sand) break :blk zpc.gold;
+                if (cell == .Water) break :blk zpc.blue;
+                if (cell == .Stone) break :blk zpc.gray3;
+                break :blk zpc.base;
             };
         }
 
@@ -201,7 +201,7 @@ fn cellSimulation(cells: []Material, moved: []bool, left_to_right: *bool, rand: 
 }
 
 fn renderUI(cells: []Material, brush: *Material) void {
-    rl.drawRectangleRec(TOOLBAR, rp.highlight_med);
+    rl.drawRectangleRec(TOOLBAR, zpc.gray1);
 
     if (rg.button(.init(10, c.SCREEN_H - 40, 30, 30), "#28#"))
         @memset(cells, Material.None);

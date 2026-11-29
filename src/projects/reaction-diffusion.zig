@@ -199,7 +199,7 @@ fn palette(t_in: f32) rl.Color {
 }
 
 fn renderUI(play_sim: *bool, cells: []Cell, tick_rate: *f32, f: *f32, k: *f32) void {
-    rl.drawRectangleRec(TOOLBAR, rp.highlight_med);
+    rl.drawRectangleRec(TOOLBAR, rp.gray1);
 
     switch (play_sim.*) {
         true => {

@@ -7,9 +7,9 @@ pub const SCREEN_H = 600;
 
 pub const colors = struct {
     pub const base = rl.Color.init(25, 25, 25, 255);
-    pub const highlight_med = rl.Color.init(53, 55, 59, 255);
-    pub const subtle = rl.Color.init(104, 127, 133, 255);
-    pub const overlay = rl.Color.init(50, 50, 50, 255);
+    pub const gray1 = rl.Color.init(50, 50, 50, 255);
+    pub const gray2 = rl.Color.init(84, 84, 84, 255);
+    pub const gray3 = rl.Color.init(120, 120, 120, 255);
     pub const white = rl.Color.init(222, 222, 222, 255);
     pub const red = rl.Color.init(235, 111, 146, 255);
     pub const gold = rl.Color.init(246, 193, 119, 255);
