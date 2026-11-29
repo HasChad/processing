@@ -85,7 +85,7 @@ pub fn main(init: std.process.Init) anyerror!void {
                 current_project = .MainMenu;
             },
             .ReactionDiffusion => {
-                try reaction_diffusion_sketch.run(rand);
+                try reaction_diffusion_sketch.run();
                 current_project = .MainMenu;
             },
             .Quit => {
