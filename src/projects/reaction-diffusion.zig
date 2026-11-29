@@ -201,26 +201,8 @@ fn palette(t_in: f32) rl.Color {
 fn renderUI(play_sim: *bool, cells: []Cell, tick_rate: *f32, f: *f32, k: *f32) void {
     rl.drawRectangleRec(TOOLBAR, rp.gray1);
 
-    switch (play_sim.*) {
-        true => {
-            rl.drawText("PLAY", 5, 25, 20, .white);
-        },
-        false => {
-            rl.drawText("PAUSE", 5, 25, 20, .white);
-        },
-    }
-
     const text = if (play_sim.*) "#132#" else "#131#";
-    if (rg.button(.init(10, c.SCREEN_H - 40, 30, 30), text)) {
-        switch (play_sim.*) {
-            true => {
-                play_sim.* = false;
-            },
-            false => {
-                play_sim.* = true;
-            },
-        }
-    }
+    _ = rg.toggle(.init(10, c.SCREEN_H - 40, 30, 30), text, play_sim);
 
     if (rg.button(.init(50, c.SCREEN_H - 40, 30, 30), "#28#"))
         @memset(cells, Cell.new());

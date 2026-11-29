@@ -11,8 +11,8 @@ const PERCEPTION = 50;
 const MAX_SPEED = 3;
 const MAX_ACCEL = 0.15;
 
-const TOOLBAR_W: f32 = 130;
-const TOOLBAR_H = 50;
+const TOOLBAR_W: f32 = 120;
+const TOOLBAR_H = 90;
 const TOOLBAR = rl.Rectangle.init(0, c.SCREEN_H - TOOLBAR_H, TOOLBAR_W, TOOLBAR_H);
 
 const Wall = struct {
@@ -254,6 +254,10 @@ pub fn run(rand: std.Random) anyerror!void {
     }
 
     while (!rl.windowShouldClose() and !rl.isKeyPressed(.q)) {
+        const m_pos = rl.getMousePosition();
+        const in_canvas = m_pos.x > 0 and m_pos.x < c.SCREEN_W and m_pos.y > 0 and m_pos.y < c.SCREEN_H;
+        const can_focus = in_canvas and !rl.checkCollisionPointRec(m_pos, TOOLBAR);
+
         rl.beginDrawing();
         defer rl.endDrawing();
         rl.clearBackground(zpc.base);
@@ -263,7 +267,7 @@ pub fn run(rand: std.Random) anyerror!void {
             if (do_seperation) boid.*.seperation(&flock);
             if (do_cohesion) boid.*.cohesion(&flock);
             boid.*.check_wall(&walls);
-            boid.*.focus();
+            if (can_focus) boid.*.focus();
             boid.*.move();
             boid.*.draw();
         }
@@ -285,43 +289,7 @@ pub fn run(rand: std.Random) anyerror!void {
 fn renderUI(alignment: *bool, seperation: *bool, cohesion: *bool) void {
     rl.drawRectangleRec(TOOLBAR, zpc.gray1);
 
-    var text_color: rl.Color = if (alignment.*) .green else .red;
-    rl.drawText(rl.textFormat("Alignment", .{}), 5, 490, 20, text_color);
-    text_color = if (seperation.*) .green else .red;
-    rl.drawText(rl.textFormat("Seperation", .{}), 5, 510, 20, text_color);
-    text_color = if (cohesion.*) .green else .red;
-    rl.drawText(rl.textFormat("Cohesion", .{}), 5, 530, 20, text_color);
-
-    if (rg.button(.init(10, c.SCREEN_H - 40, 30, 30), "A")) {
-        switch (alignment.*) {
-            true => {
-                alignment.* = false;
-            },
-            false => {
-                alignment.* = true;
-            },
-        }
-    }
-
-    if (rg.button(.init(50, c.SCREEN_H - 40, 30, 30), "S")) {
-        switch (seperation.*) {
-            true => {
-                seperation.* = false;
-            },
-            false => {
-                seperation.* = true;
-            },
-        }
-    }
-
-    if (rg.button(.init(90, c.SCREEN_H - 40, 30, 30), "C")) {
-        switch (cohesion.*) {
-            true => {
-                cohesion.* = false;
-            },
-            false => {
-                cohesion.* = true;
-            },
-        }
-    }
+    _ = rg.toggle(.init(10, c.SCREEN_H - 80, 100, 20), "Alignment", alignment);
+    _ = rg.toggle(.init(10, c.SCREEN_H - 55, 100, 20), "Seperation", seperation);
+    _ = rg.toggle(.init(10, c.SCREEN_H - 30, 100, 20), "Cohesion", cohesion);
 }

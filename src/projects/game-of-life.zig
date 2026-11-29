@@ -162,26 +162,8 @@ fn cellSimulation(cells: []u8, buffer: []u8) void {
 fn renderUI(play_sim: *bool, step: *bool, cells: []u8, draw_grid: *bool, tick_rate: *f32) void {
     rl.drawRectangleRec(TOOLBAR, zpc.gray1);
 
-    switch (play_sim.*) {
-        true => {
-            rl.drawText("PLAY", 5, 25, 20, .white);
-        },
-        false => {
-            rl.drawText("PAUSE", 5, 25, 20, .white);
-        },
-    }
-
     const text = if (play_sim.*) "#132#" else "#131#";
-    if (rg.button(.init(10, c.SCREEN_H - 40, 30, 30), text)) {
-        switch (play_sim.*) {
-            true => {
-                play_sim.* = false;
-            },
-            false => {
-                play_sim.* = true;
-            },
-        }
-    }
+    _ = rg.toggle(.init(10, c.SCREEN_H - 40, 30, 30), text, play_sim);
 
     if (rg.button(.init(50, c.SCREEN_H - 40, 30, 30), "#134#"))
         step.* = true;
@@ -189,16 +171,7 @@ fn renderUI(play_sim: *bool, step: *bool, cells: []u8, draw_grid: *bool, tick_ra
     if (rg.button(.init(90, c.SCREEN_H - 40, 30, 30), "#28#"))
         @memset(cells, 0);
 
-    if (rg.button(.init(130, c.SCREEN_H - 40, 30, 30), "#97#")) {
-        switch (draw_grid.*) {
-            true => {
-                draw_grid.* = false;
-            },
-            false => {
-                draw_grid.* = true;
-            },
-        }
-    }
+    _ = rg.toggle(.init(130, c.SCREEN_H - 40, 30, 30), "#97#", draw_grid);
 
     _ = rg.sliderBar(
         rl.Rectangle{

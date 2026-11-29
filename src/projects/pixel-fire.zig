@@ -84,14 +84,5 @@ fn heatColor(cell: u8) rl.Color {
 
 fn renderUI(enable_fire: *bool) void {
     const text = if (enable_fire.*) "#132#" else "#131#";
-    if (rg.button(.init(10, c.SCREEN_H - 40, 30, 30), text)) {
-        switch (enable_fire.*) {
-            true => {
-                enable_fire.* = false;
-            },
-            false => {
-                enable_fire.* = true;
-            },
-        }
-    }
+    _ = rg.toggle(.init(10, c.SCREEN_H - 40, 30, 30), text, enable_fire);
 }

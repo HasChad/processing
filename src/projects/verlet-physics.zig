@@ -189,16 +189,7 @@ fn solveCollisions(balls: []Ball) void {
     }
 }
 
-fn renderUI(enableShooter: *bool) void {
-    const text = if (enableShooter.*) "#132#" else "#131#";
-    if (rg.button(.init(10, c.SCREEN_H - 40, 30, 30), text)) {
-        switch (enableShooter.*) {
-            true => {
-                enableShooter.* = false;
-            },
-            false => {
-                enableShooter.* = true;
-            },
-        }
-    }
+fn renderUI(enable_shooter: *bool) void {
+    const text = if (enable_shooter.*) "#132#" else "#131#";
+    _ = rg.toggle(.init(10, c.SCREEN_H - 40, 30, 30), text, enable_shooter);
 }
