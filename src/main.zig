@@ -45,56 +45,25 @@ pub fn main(init: std.process.Init) anyerror!void {
     var current_project = Project.MainMenu;
 
     while (!rl.windowShouldClose()) {
-        {}
-
         switch (current_project) {
             .MainMenu => {
                 mainMenu(&current_project);
+                continue; // keep the selection
             },
-            .Rain => {
-                try rain_sketch.run(rand);
-                current_project = .MainMenu;
-            },
-            .FractalTree => {
-                try fractal_tree_sketch.run();
-                current_project = .MainMenu;
-            },
-            .Flocking => {
-                try flocking_sketch.run(rand);
-                current_project = .MainMenu;
-            },
-            .VerletPhysics => {
-                try verlet_physics_sketch.run(rand);
-                current_project = .MainMenu;
-            },
-            .VerletChain => {
-                try verlet_chain_sketch.run(rand);
-                current_project = .MainMenu;
-            },
-            .GameOfLife => {
-                try gol_sketch.run();
-                current_project = .MainMenu;
-            },
-            .PixelFire => {
-                try pixel_fire_sketch.run(rand);
-                current_project = .MainMenu;
-            },
-            .FallingSand => {
-                try falling_sand_sketch.run(rand);
-                current_project = .MainMenu;
-            },
-            .Wireworld => {
-                try wireworld_sketch.run();
-                current_project = .MainMenu;
-            },
-            .ReactionDiffusion => {
-                try reaction_diffusion_sketch.run();
-                current_project = .MainMenu;
-            },
-            .Quit => {
-                break;
-            },
+            .Rain => try rain_sketch.run(rand),
+            .FractalTree => try fractal_tree_sketch.run(),
+            .Flocking => try flocking_sketch.run(rand),
+            .VerletPhysics => try verlet_physics_sketch.run(rand),
+            .VerletChain => try verlet_chain_sketch.run(rand),
+            .GameOfLife => try gol_sketch.run(),
+            .PixelFire => try pixel_fire_sketch.run(rand),
+            .FallingSand => try falling_sand_sketch.run(rand),
+            .Wireworld => try wireworld_sketch.run(),
+            .ReactionDiffusion => try reaction_diffusion_sketch.run(),
+            .Quit => break,
         }
+
+        current_project = .MainMenu;
     }
 }
 
@@ -114,36 +83,23 @@ fn mainMenu(current_project: *Project) void {
         c.getRainbow(@floatCast(rl.getTime())),
     );
 
-    if (rg.button(.init(c.SCREEN_W / 2 - 60, 100, 120, 30), "Rain"))
-        current_project.* = .Rain;
+    if (btn(0, "Rain")) current_project.* = .Rain;
+    if (btn(1, "Fractal Tree")) current_project.* = .FractalTree;
+    if (btn(2, "Flocking")) current_project.* = .Flocking;
+    if (btn(3, "Verlet Physics")) current_project.* = .VerletPhysics;
+    if (btn(4, "Verlet Chain")) current_project.* = .VerletChain;
+    if (btn(5, "Game of Life")) current_project.* = .GameOfLife;
+    if (btn(6, "Pixel Fire")) current_project.* = .PixelFire;
+    if (btn(7, "Falling Sand")) current_project.* = .FallingSand;
+    if (btn(8, "Wireworld")) current_project.* = .Wireworld;
+    if (btn(9, "Reaction Diffusion")) current_project.* = .ReactionDiffusion;
+    if (colorBtn(10, "Quit", c.colors.red)) current_project.* = .Quit;
+}
 
-    if (rg.button(.init(c.SCREEN_W / 2 - 60, 140, 120, 30), "Fractal Tree"))
-        current_project.* = .FractalTree;
+fn btn(row: f32, label: [:0]const u8) bool {
+    return rg.button(.init(c.SCREEN_W / 2 - 60, 120 + row * 40, 120, 30), label);
+}
 
-    if (rg.button(.init(c.SCREEN_W / 2 - 60, 180, 120, 30), "Flocking"))
-        current_project.* = .Flocking;
-
-    if (rg.button(.init(c.SCREEN_W / 2 - 60, 220, 120, 30), "Verlet Physics"))
-        current_project.* = .VerletPhysics;
-
-    if (rg.button(.init(c.SCREEN_W / 2 - 60, 260, 120, 30), "Verlet Chain"))
-        current_project.* = .VerletChain;
-
-    if (rg.button(.init(c.SCREEN_W / 2 - 60, 300, 120, 30), "Game of Life"))
-        current_project.* = .GameOfLife;
-
-    if (rg.button(.init(c.SCREEN_W / 2 - 60, 340, 120, 30), "Pixel Fire"))
-        current_project.* = .PixelFire;
-
-    if (rg.button(.init(c.SCREEN_W / 2 - 60, 380, 120, 30), "Falling Sand"))
-        current_project.* = .FallingSand;
-
-    if (rg.button(.init(c.SCREEN_W / 2 - 60, 420, 120, 30), "Wireworld"))
-        current_project.* = .Wireworld;
-
-    if (rg.button(.init(c.SCREEN_W / 2 - 60, 460, 120, 30), "Reaction Diffusion"))
-        current_project.* = .ReactionDiffusion;
-
-    if (c.colorButton(.init(c.SCREEN_W / 2 - 60, c.SCREEN_H - 40, 120, 30), "Quit", c.colors.red))
-        current_project.* = .Quit;
+fn colorBtn(row: f32, label: [:0]const u8, color: anytype) bool {
+    return c.colorButton(.init(c.SCREEN_W / 2 - 60, 120 + row * 40, 120, 30), label, color);
 }
