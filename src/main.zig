@@ -14,6 +14,7 @@ const pixel_fire_sketch = @import("projects/pixel-fire.zig");
 const falling_sand_sketch = @import("projects/falling-sand.zig");
 const wireworld_sketch = @import("projects/wireworld.zig");
 const reaction_diffusion_sketch = @import("projects/reaction-diffusion.zig");
+const fireworks_sketch = @import("projects/fireworks.zig");
 
 const Project = enum {
     MainMenu,
@@ -27,6 +28,7 @@ const Project = enum {
     FallingSand,
     Wireworld,
     ReactionDiffusion,
+    Fireworks,
     Quit,
 };
 
@@ -42,7 +44,7 @@ pub fn main(init: std.process.Init) anyerror!void {
 
     c.applyTheme();
 
-    var current_project = Project.MainMenu;
+    var current_project = Project.Fireworks;
 
     while (!rl.windowShouldClose()) {
         switch (current_project) {
@@ -60,6 +62,7 @@ pub fn main(init: std.process.Init) anyerror!void {
             .FallingSand => try falling_sand_sketch.run(rand),
             .Wireworld => try wireworld_sketch.run(),
             .ReactionDiffusion => try reaction_diffusion_sketch.run(),
+            .Fireworks => try fireworks_sketch.run(rand),
             .Quit => break,
         }
 
@@ -93,11 +96,12 @@ fn mainMenu(current_project: *Project) void {
     if (btn(7, "Falling Sand")) current_project.* = .FallingSand;
     if (btn(8, "Wireworld")) current_project.* = .Wireworld;
     if (btn(9, "Reaction Diffusion")) current_project.* = .ReactionDiffusion;
-    if (colorBtn(10, "Quit", c.colors.red)) current_project.* = .Quit;
+    if (btn(10, "Fireworks")) current_project.* = .Fireworks;
+    if (colorBtn(11, "Quit", c.colors.red)) current_project.* = .Quit;
 }
 
 fn btn(row: f32, label: [:0]const u8) bool {
-    return rg.button(.init(c.SCREEN_W / 2 - 60, 120 + row * 40, 120, 30), label);
+    return rg.button(.init(c.SCREEN_W / 2 - 60, 100 + row * 40, 120, 30), label);
 }
 
 fn colorBtn(row: f32, label: [:0]const u8, color: anytype) bool {
